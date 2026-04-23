@@ -1,0 +1,76 @@
+# Literature Review Generator Configuration
+
+# Model Configuration
+models:
+  spacy_model: "en_core_web_sm"
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  enable_gpu: false
+  batch_size: 32
+  max_sequence_length: 512
+
+# Topic Modeling Configuration
+topic_modeling:
+  min_topics: 3
+  max_topics: 10
+  lda_alpha: 0.1
+  lda_beta: 0.01
+  bertopic_min_cluster_size: 5
+  coherence_threshold: 0.4
+
+# Similarity Configuration
+similarity:
+  statistical_threshold: 0.7
+  semantic_threshold: 0.8
+  highly_related_threshold: 0.8
+  min_cluster_size: 2
+
+# LLM Configuration
+llm:
+  provider: "groq"
+  model_name: "mixtral-8x7b-32768"
+  api_key: null  # Set via environment variable LRG_GROQ_API_KEY
+  temperature: 0.3
+  max_tokens: 4000
+  timeout: 60
+  max_retries: 3
+  base_delay: 1.0
+
+# Cache Configuration
+cache:
+  enabled: true
+  redis_url: "redis://localhost:6379/0"
+  ttl_seconds: 86400  # 24 hours
+  max_memory: "1gb"
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+  rate_limit_per_minute: 10
+  max_corpus_size: 100
+  async_threshold: 20
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_path: "logs/literature_review_generator.log"
+  max_file_size: 104857600  # 100MB
+  backup_count: 5
+  console_output: true
+
+# Performance Configuration
+performance:
+  max_workers: 4
+  memory_limit_gb: 4.0
+  enable_parallel_processing: true
+  batch_processing_threshold: 50
+
+# Quality Configuration
+quality:
+  min_citation_coverage: 0.8
+  min_coherence_score: 0.6
+  min_word_count: 1000
+  max_word_count: 3000
+  rouge_threshold: 0.3
